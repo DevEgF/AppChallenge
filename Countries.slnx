@@ -1,4 +1,5 @@
 <Solution>
+  <Project Path="Countries.Data/Countries.Data.csproj" />
   <Project Path="Countries.Domain/Countries.Domain.csproj" />
   <Project Path="Countries/Countries.csproj" />
 </Solution>
