@@ -33,4 +33,14 @@ public class UserSessionRepositoryTests
 
         Assert.Equal(user, result);
     }
+
+    [Fact]
+    public async Task GetCurrentUserAsync_WhenStoredJsonIsCorrupted_ReturnsNull()
+    {
+        _store.Set("current_user", "{not valid json");
+
+        var result = await _sut.GetCurrentUserAsync();
+
+        Assert.Null(result);
+    }
 }

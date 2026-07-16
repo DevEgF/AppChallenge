@@ -19,9 +19,19 @@ public sealed class UserSessionRepository(IKeyValueStore store) : IUserSessionRe
     public Task<AppUser?> GetCurrentUserAsync(CancellationToken cancellationToken = default)
     {
         var json = store.Get(UserKey);
-        var user = string.IsNullOrEmpty(json)
-            ? null
-            : JsonSerializer.Deserialize(json, LocalStorageJsonContext.Default.AppUser);
-        return Task.FromResult(user);
+        if (string.IsNullOrEmpty(json))
+        {
+            return Task.FromResult<AppUser?>(null);
+        }
+
+        try
+        {
+            var user = JsonSerializer.Deserialize(json, LocalStorageJsonContext.Default.AppUser);
+            return Task.FromResult(user);
+        }
+        catch (JsonException)
+        {
+            return Task.FromResult<AppUser?>(null);
+        }
     }
 }
