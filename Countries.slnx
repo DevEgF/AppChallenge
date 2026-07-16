@@ -1,6 +1,9 @@
 <Solution>
+  <Project Path="Countries.Data.Tests/Countries.Data.Tests.csproj" />
   <Project Path="Countries.Data/Countries.Data.csproj" />
+  <Project Path="Countries.Domain.Tests/Countries.Domain.Tests.csproj" />
   <Project Path="Countries.Domain/Countries.Domain.csproj" />
+  <Project Path="Countries.Presentation.Tests/Countries.Presentation.Tests.csproj" />
   <Project Path="Countries.Presentation/Countries.Presentation.csproj" />
   <Project Path="Countries/Countries.csproj" />
 </Solution>
