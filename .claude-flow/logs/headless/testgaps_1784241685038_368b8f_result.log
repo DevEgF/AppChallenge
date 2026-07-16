@@ -1,0 +1,13 @@
+[2026-07-16T22:41:25.040Z] RESULT
+============================================================
+{
+  "success": false,
+  "output": "",
+  "durationMs": 2,
+  "model": "sonnet",
+  "sandboxMode": "permissive",
+  "workerType": "testgaps",
+  "timestamp": "2026-07-16T22:41:25.040Z",
+  "executionId": "testgaps_1784241685038_368b8f",
+  "error": "spawn claude ENOENT"
+}

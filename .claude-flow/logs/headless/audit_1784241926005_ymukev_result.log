@@ -1,0 +1,13 @@
+[2026-07-16T22:45:26.934Z] RESULT
+============================================================
+{
+  "success": false,
+  "output": "",
+  "durationMs": 929,
+  "model": "haiku",
+  "sandboxMode": "strict",
+  "workerType": "audit",
+  "timestamp": "2026-07-16T22:45:26.934Z",
+  "executionId": "audit_1784241926005_ymukev",
+  "error": "spawn claude ENOENT"
+}

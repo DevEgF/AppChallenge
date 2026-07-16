@@ -1,0 +1,35 @@
+[2026-07-16T22:33:25.021Z] [INFO] Scheduled map (interval: 900s, first run in 0s)
+[2026-07-16T22:33:25.022Z] [INFO] Scheduled audit (interval: 600s, first run in 120s)
+[2026-07-16T22:33:25.022Z] [INFO] Scheduled optimize (interval: 900s, first run in 240s)
+[2026-07-16T22:33:25.022Z] [INFO] Scheduled consolidate (interval: 1800s, first run in 360s)
+[2026-07-16T22:33:25.022Z] [INFO] Scheduled testgaps (interval: 1200s, first run in 480s)
+[2026-07-16T22:33:25.022Z] [INFO] Scheduled backup (interval: 86400s, first run in 600s)
+[2026-07-16T22:33:25.022Z] [INFO] Scheduled harness (interval: 21600s, first run in 720s)
+[2026-07-16T22:33:25.022Z] [INFO] Lifecycle monitor active (ttl=43200s)
+[2026-07-16T22:33:25.023Z] [INFO] Daemon started (PID: 43820, CPUs: 16, workers: 7, maxCpuLoad: 12.8, minFreeMemoryPercent: 10%)
+[2026-07-16T22:33:25.024Z] [INFO] Claude Code headless mode available - AI workers enabled
+[2026-07-16T22:33:25.025Z] [INFO] Starting worker: map (1/2 concurrent)
+[2026-07-16T22:33:25.026Z] [INFO] Worker map completed in 2ms
+[2026-07-16T22:35:25.029Z] [INFO] Starting worker: audit (1/2 concurrent)
+[2026-07-16T22:35:25.029Z] [INFO] Running audit in headless mode (Claude Code AI)
+[2026-07-16T22:35:25.989Z] [WARN] Headless audit returned success=false (spawn claude ENOENT); falling back to local mode
+[2026-07-16T22:35:25.990Z] [INFO] Worker audit completed in 962ms
+[2026-07-16T22:37:25.024Z] [INFO] Starting worker: optimize (1/2 concurrent)
+[2026-07-16T22:37:25.024Z] [INFO] Running optimize in headless mode (Claude Code AI)
+[2026-07-16T22:37:25.027Z] [WARN] Headless optimize returned success=false (spawn claude ENOENT); falling back to local mode
+[2026-07-16T22:37:25.028Z] [INFO] Worker optimize completed in 5ms
+[2026-07-16T22:39:25.025Z] [INFO] Starting worker: consolidate (1/2 concurrent)
+[2026-07-16T22:39:25.026Z] [INFO] Consolidate worker: distillation skipped (no-db)
+[2026-07-16T22:39:25.026Z] [INFO] Worker consolidate completed in 2ms
+[2026-07-16T22:41:25.037Z] [INFO] Starting worker: testgaps (1/2 concurrent)
+[2026-07-16T22:41:25.038Z] [INFO] Running testgaps in headless mode (Claude Code AI)
+[2026-07-16T22:41:25.041Z] [WARN] Headless testgaps returned success=false (spawn claude ENOENT); falling back to local mode
+[2026-07-16T22:41:25.041Z] [INFO] Worker testgaps completed in 5ms
+[2026-07-16T22:43:25.029Z] [INFO] Starting worker: backup (1/2 concurrent)
+[2026-07-16T22:43:25.030Z] [INFO] Worker backup completed in 2ms
+[2026-07-16T22:45:25.036Z] [INFO] Starting worker: harness (1/2 concurrent)
+[2026-07-16T22:45:25.066Z] [INFO] Worker harness completed in 31ms
+[2026-07-16T22:45:26.005Z] [INFO] Starting worker: audit (1/2 concurrent)
+[2026-07-16T22:45:26.005Z] [INFO] Running audit in headless mode (Claude Code AI)
+[2026-07-16T22:45:26.934Z] [WARN] Headless audit returned success=false (spawn claude ENOENT); falling back to local mode
+[2026-07-16T22:45:26.934Z] [INFO] Worker audit completed in 930ms
