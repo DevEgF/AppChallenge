@@ -33,3 +33,5 @@
 [2026-07-16T22:45:26.005Z] [INFO] Running audit in headless mode (Claude Code AI)
 [2026-07-16T22:45:26.934Z] [WARN] Headless audit returned success=false (spawn claude ENOENT); falling back to local mode
 [2026-07-16T22:45:26.934Z] [INFO] Worker audit completed in 930ms
+[2026-07-16T22:48:25.034Z] [INFO] Starting worker: map (1/2 concurrent)
+[2026-07-16T22:48:25.034Z] [INFO] Worker map completed in 1ms
