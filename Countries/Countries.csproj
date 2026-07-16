@@ -66,8 +66,15 @@
 	</ItemGroup>
 
 	<ItemGroup>
+		<PackageReference Include="Microsoft.Extensions.Http" Version="10.0.10" />
 		<PackageReference Include="Microsoft.Maui.Controls" Version="$(MauiVersion)" />
 		<PackageReference Include="Microsoft.Extensions.Logging.Debug" Version="10.0.0" />
+	</ItemGroup>
+
+	<ItemGroup>
+	  <ProjectReference Include="..\Countries.Domain\Countries.Domain.csproj" />
+	  <ProjectReference Include="..\Countries.Data\Countries.Data.csproj" />
+	  <ProjectReference Include="..\Countries.Presentation\Countries.Presentation.csproj" />
 	</ItemGroup>
 
 </Project>
