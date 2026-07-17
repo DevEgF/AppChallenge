@@ -1,10 +1,32 @@
-﻿namespace Countries
+using Countries.Domain.Entities;
+using Countries.Domain.UseCases;
+using Countries.Views;
+
+namespace Countries;
+
+public partial class AppShell : Shell
 {
-    public partial class AppShell : Shell
+    private readonly IUseCase<AppUser?> _getCurrentUserUseCase;
+
+    public AppShell(IUseCase<AppUser?> getCurrentUserUseCase)
     {
-        public AppShell()
-        {
-            InitializeComponent();
-        }
+        InitializeComponent();
+        _getCurrentUserUseCase = getCurrentUserUseCase;
+
+        Routing.RegisterRoute("home", typeof(HomePage));
+        Routing.RegisterRoute("blockgenerator", typeof(BlockGeneratorPage));
+        Routing.RegisterRoute("countrysearch", typeof(CountrySearchPage));
+        Routing.RegisterRoute("countrylist", typeof(CountryListPage));
+
+        Loaded += OnLoaded;
+    }
+
+    private async void OnLoaded(object? sender, EventArgs e)
+    {
+        Loaded -= OnLoaded;
+
+        var currentUser = await _getCurrentUserUseCase.ExecuteAsync();
+        if (currentUser is not null)
+            await GoToAsync("//home");
     }
 }

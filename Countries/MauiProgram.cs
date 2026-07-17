@@ -75,6 +75,7 @@ public static class MauiProgram
 
     private static void RegisterViewModelsAndPages(IServiceCollection services)
     {
+        services.AddTransient<AppShell>();
         services.AddTransient<LoginViewModel>();
         services.AddTransient<HomeViewModel>();
         services.AddTransient<BlockGeneratorViewModel>();
