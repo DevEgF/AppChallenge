@@ -85,4 +85,39 @@ public class CountrySearchViewModelTests
             Arg.Is<SaveSelectedCountriesRequest>(r => r.Region == Region.NorthAmerica && r.Countries.Count == 0),
             Arg.Any<CancellationToken>());
     }
+
+    [Fact]
+    public async Task LoadCommand_WhenSouthAmericaLoadThrows_StillLoadsNorthAmerica()
+    {
+        _getSelectedCountriesUseCase.ExecuteAsync(Region.SouthAmerica, Arg.Any<CancellationToken>())
+            .Returns<IReadOnlyList<Country>>(_ => throw new InvalidOperationException("storage unavailable"));
+        var canada = new Country("CA", "Canadá", "https://flags/ca.png");
+        _getSelectedCountriesUseCase.ExecuteAsync(Region.NorthAmerica, Arg.Any<CancellationToken>()).Returns([canada]);
+
+        var exception = await Record.ExceptionAsync(() => _sut.LoadCommand.ExecuteAsync(null));
+
+        Assert.Null(exception);
+        Assert.Empty(_sut.SouthAmericaSelection);
+        Assert.Equal(["Canadá"], _sut.NorthAmericaSelection.Select(c => c.Name));
+    }
+
+    [Fact]
+    public async Task RemoveFromSouthAmericaCommand_DoesNotAllowConcurrentExecutions()
+    {
+        var country = new Country("BR", "Brasil", "https://flags/br.png");
+        _getSelectedCountriesUseCase.ExecuteAsync(Region.SouthAmerica, Arg.Any<CancellationToken>()).Returns([country]);
+        _getSelectedCountriesUseCase.ExecuteAsync(Region.NorthAmerica, Arg.Any<CancellationToken>()).Returns([]);
+        await _sut.LoadCommand.ExecuteAsync(null);
+
+        var saveTcs = new TaskCompletionSource<Unit>();
+        _saveSelectedCountriesUseCase.ExecuteAsync(Arg.Any<SaveSelectedCountriesRequest>(), Arg.Any<CancellationToken>())
+            .Returns(saveTcs.Task);
+
+        _sut.RemoveFromSouthAmericaCommand.Execute(country);
+        var canExecuteWhileRunning = _sut.RemoveFromSouthAmericaCommand.CanExecute(country);
+
+        saveTcs.SetResult(new Unit());
+
+        Assert.False(canExecuteWhileRunning);
+    }
 }

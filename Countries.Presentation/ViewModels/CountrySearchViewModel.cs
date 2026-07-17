@@ -20,14 +20,19 @@ public sealed partial class CountrySearchViewModel(
     [RelayCommand]
     private async Task LoadAsync()
     {
+        await TryReloadRegionAsync(Region.SouthAmerica, SouthAmericaSelection);
+        await TryReloadRegionAsync(Region.NorthAmerica, NorthAmericaSelection);
+    }
+
+    private async Task TryReloadRegionAsync(Region region, ObservableCollection<Country> target)
+    {
         try
         {
-            await ReloadRegionAsync(Region.SouthAmerica, SouthAmericaSelection);
-            await ReloadRegionAsync(Region.NorthAmerica, NorthAmericaSelection);
+            await ReloadRegionAsync(region, target);
         }
         catch (Exception)
         {
-            // Swallow: if persisted selections can't be read, the screen just starts with empty lists.
+            // Swallow: if this region's persisted selection can't be read, its list just starts empty.
         }
     }
 
@@ -37,10 +42,10 @@ public sealed partial class CountrySearchViewModel(
     [RelayCommand(AllowConcurrentExecutions = false)]
     private Task NavigateToNorthAmericaAsync() => NavigateToRegionAsync(Region.NorthAmerica);
 
-    [RelayCommand]
+    [RelayCommand(AllowConcurrentExecutions = false)]
     private Task RemoveFromSouthAmericaAsync(Country country) => RemoveCountryAsync(Region.SouthAmerica, SouthAmericaSelection, country);
 
-    [RelayCommand]
+    [RelayCommand(AllowConcurrentExecutions = false)]
     private Task RemoveFromNorthAmericaAsync(Country country) => RemoveCountryAsync(Region.NorthAmerica, NorthAmericaSelection, country);
 
     private Task NavigateToRegionAsync(Region region) =>
