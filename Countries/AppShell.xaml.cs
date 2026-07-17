@@ -25,8 +25,15 @@ public partial class AppShell : Shell
     {
         Loaded -= OnLoaded;
 
-        var currentUser = await _getCurrentUserUseCase.ExecuteAsync();
-        if (currentUser is not null)
-            await GoToAsync("//home");
+        try
+        {
+            var currentUser = await _getCurrentUserUseCase.ExecuteAsync();
+            if (currentUser is not null)
+                await GoToAsync("//home");
+        }
+        catch (Exception)
+        {
+            // Swallow: if the session check or redirect fails, the user just stays on Login and can sign in manually.
+        }
     }
 }
