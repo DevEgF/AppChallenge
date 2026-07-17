@@ -46,4 +46,18 @@ public class LoginViewModelTests
         Assert.Equal("Informe o usuário.", _sut.ErrorMessage);
         await _navigationService.DidNotReceive().NavigateToAsync(Arg.Any<string>(), Arg.Any<IDictionary<string, object>>());
     }
+
+    [Fact]
+    public async Task LoginCommand_OnUnexpectedException_SetsGenericErrorMessage()
+    {
+        _sut.Username = "joana";
+        _sut.Password = "1234";
+        _loginUseCase.ExecuteAsync(Arg.Any<LoginRequest>(), Arg.Any<CancellationToken>())
+            .Returns<AppUser>(_ => throw new InvalidOperationException("backend exploded"));
+
+        await _sut.LoginCommand.ExecuteAsync(null);
+
+        Assert.Equal("Não foi possível entrar. Tente novamente.", _sut.ErrorMessage);
+        Assert.False(_sut.IsBusy);
+    }
 }

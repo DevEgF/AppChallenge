@@ -22,7 +22,7 @@ public sealed partial class LoginViewModel(IUseCase<LoginRequest, AppUser> login
     [ObservableProperty]
     private string? errorMessage;
 
-    [RelayCommand]
+    [RelayCommand(AllowConcurrentExecutions = false)]
     private async Task LoginAsync()
     {
         IsBusy = true;
@@ -35,6 +35,10 @@ public sealed partial class LoginViewModel(IUseCase<LoginRequest, AppUser> login
         catch (DomainValidationException ex)
         {
             ErrorMessage = ex.Message;
+        }
+        catch (Exception)
+        {
+            ErrorMessage = "Não foi possível entrar. Tente novamente.";
         }
         finally
         {
