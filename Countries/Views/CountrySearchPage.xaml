@@ -33,7 +33,7 @@
                                 WidthRequest="36"
                                 HeightRequest="36"
                                 CornerRadius="18"
-                                Command="{Binding Source={RelativeSource AncestorType={x:Type viewModels:CountrySearchViewModel}}, Path=RemoveFromSouthAmericaCommand}"
+                                Command="{Binding Source={RelativeSource AncestorType={x:Type viewModels:CountrySearchViewModel}}, Path=RemoveFromSouthAmericaCommand, x:DataType=viewModels:CountrySearchViewModel}"
                                 CommandParameter="{Binding .}" />
                         </Grid>
                     </DataTemplate>
@@ -61,7 +61,7 @@
                                 WidthRequest="36"
                                 HeightRequest="36"
                                 CornerRadius="18"
-                                Command="{Binding Source={RelativeSource AncestorType={x:Type viewModels:CountrySearchViewModel}}, Path=RemoveFromNorthAmericaCommand}"
+                                Command="{Binding Source={RelativeSource AncestorType={x:Type viewModels:CountrySearchViewModel}}, Path=RemoveFromNorthAmericaCommand, x:DataType=viewModels:CountrySearchViewModel}"
                                 CommandParameter="{Binding .}" />
                         </Grid>
                     </DataTemplate>
