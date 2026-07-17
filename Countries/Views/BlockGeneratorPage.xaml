@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentPage
+    x:Class="Countries.Views.BlockGeneratorPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:viewModels="clr-namespace:Countries.Presentation.ViewModels;assembly=Countries.Presentation"
+    x:DataType="viewModels:BlockGeneratorViewModel"
+    Title="Geração dinâmica de blocos"
+    BackgroundColor="White">
+
+    <VerticalStackLayout Padding="16" Spacing="16">
+
+        <Entry
+            Placeholder="Quantidade"
+            Text="{Binding CountInput}"
+            Keyboard="Numeric" />
+
+        <FlexLayout Wrap="Wrap" Direction="Row" JustifyContent="Start" BindableLayout.ItemsSource="{Binding Blocks}">
+            <BindableLayout.ItemTemplate>
+                <DataTemplate x:DataType="x:Int32">
+                    <Border
+                        BackgroundColor="#0033CC"
+                        StrokeShape="RoundRectangle 12"
+                        Margin="4"
+                        Padding="20,16">
+                        <Label Text="{Binding .}" TextColor="White" FontAttributes="Bold" HorizontalTextAlignment="Center" />
+                    </Border>
+                </DataTemplate>
+            </BindableLayout.ItemTemplate>
+        </FlexLayout>
+
+    </VerticalStackLayout>
+</ContentPage>
