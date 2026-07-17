@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentPage
+    x:Class="Countries.Views.HomePage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:viewModels="clr-namespace:Countries.Presentation.ViewModels;assembly=Countries.Presentation"
+    x:DataType="viewModels:HomeViewModel"
+    BackgroundColor="White">
+
+    <Grid Padding="24" RowDefinitions="Auto,*,Auto">
+
+        <Label
+            Grid.Row="0"
+            Text="{Binding Username, StringFormat='Olá, {0}'}"
+            FontSize="24"
+            FontAttributes="Bold" />
+
+        <VerticalStackLayout Grid.Row="1" Spacing="16" VerticalOptions="Center">
+            <Button
+                Text="Geração dinâmica de blocos"
+                Command="{Binding NavigateToBlocksCommand}"
+                BackgroundColor="#0033CC"
+                TextColor="White"
+                CornerRadius="24"
+                HeightRequest="52" />
+
+            <Button
+                Text="Buscar de países via API"
+                Command="{Binding NavigateToCountrySearchCommand}"
+                BackgroundColor="#0033CC"
+                TextColor="White"
+                CornerRadius="24"
+                HeightRequest="52" />
+        </VerticalStackLayout>
+
+        <Label
+            Grid.Row="2"
+            Text="{Binding AppVersion, StringFormat='Versão {0}'}"
+            HorizontalOptions="Center"
+            FontAttributes="Bold" />
+
+    </Grid>
+</ContentPage>
