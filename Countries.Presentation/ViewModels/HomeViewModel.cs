@@ -27,8 +27,15 @@ public sealed partial class HomeViewModel : ObservableObject
     [RelayCommand]
     private async Task LoadAsync()
     {
-        var user = await _getCurrentUserUseCase.ExecuteAsync();
-        Username = user?.Username;
+        try
+        {
+            var user = await _getCurrentUserUseCase.ExecuteAsync();
+            Username = user?.Username;
+        }
+        catch (Exception)
+        {
+            // Swallow: if the session can't be read, the user just appears logged out on this screen.
+        }
     }
 
     [RelayCommand(AllowConcurrentExecutions = false)]

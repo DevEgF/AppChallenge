@@ -38,6 +38,18 @@ public class HomeViewModelTests
     }
 
     [Fact]
+    public async Task LoadCommand_WhenUseCaseThrows_DoesNotPropagateAndLeavesUsernameNull()
+    {
+        _getCurrentUserUseCase.ExecuteAsync(Arg.Any<CancellationToken>())
+            .Returns<AppUser?>(_ => throw new InvalidOperationException("storage unavailable"));
+
+        var exception = await Record.ExceptionAsync(() => _sut.LoadCommand.ExecuteAsync(null));
+
+        Assert.Null(exception);
+        Assert.Null(_sut.Username);
+    }
+
+    [Fact]
     public async Task NavigateToBlocksCommand_NavigatesToBlockGeneratorRoute()
     {
         await _sut.NavigateToBlocksCommand.ExecuteAsync(null);
