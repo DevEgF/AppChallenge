@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentPage
+    x:Class="Countries.Views.CountrySearchPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:viewModels="clr-namespace:Countries.Presentation.ViewModels;assembly=Countries.Presentation"
+    xmlns:entities="clr-namespace:Countries.Domain.Entities;assembly=Countries.Domain"
+    x:DataType="viewModels:CountrySearchViewModel"
+    Title="Buscar de países via API"
+    BackgroundColor="White">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="16" Spacing="12">
+
+            <Button
+                Text="Países da América do Sul"
+                Command="{Binding NavigateToSouthAmericaCommand}"
+                BackgroundColor="#0033CC"
+                TextColor="White"
+                CornerRadius="24"
+                HeightRequest="52" />
+
+            <CollectionView ItemsSource="{Binding SouthAmericaSelection}">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="entities:Country">
+                        <Grid ColumnDefinitions="*,Auto" Padding="12" Margin="0,4">
+                            <Label Text="{Binding Name}" VerticalOptions="Center" />
+                            <Button
+                                Grid.Column="1"
+                                Text="✕"
+                                BackgroundColor="Red"
+                                TextColor="White"
+                                WidthRequest="36"
+                                HeightRequest="36"
+                                CornerRadius="18"
+                                Command="{Binding Source={RelativeSource AncestorType={x:Type viewModels:CountrySearchViewModel}}, Path=RemoveFromSouthAmericaCommand}"
+                                CommandParameter="{Binding .}" />
+                        </Grid>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+            <Button
+                Text="Países da América do Norte"
+                Command="{Binding NavigateToNorthAmericaCommand}"
+                BackgroundColor="#0033CC"
+                TextColor="White"
+                CornerRadius="24"
+                HeightRequest="52" />
+
+            <CollectionView ItemsSource="{Binding NorthAmericaSelection}">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="entities:Country">
+                        <Grid ColumnDefinitions="*,Auto" Padding="12" Margin="0,4">
+                            <Label Text="{Binding Name}" VerticalOptions="Center" />
+                            <Button
+                                Grid.Column="1"
+                                Text="✕"
+                                BackgroundColor="Red"
+                                TextColor="White"
+                                WidthRequest="36"
+                                HeightRequest="36"
+                                CornerRadius="18"
+                                Command="{Binding Source={RelativeSource AncestorType={x:Type viewModels:CountrySearchViewModel}}, Path=RemoveFromNorthAmericaCommand}"
+                                CommandParameter="{Binding .}" />
+                        </Grid>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
