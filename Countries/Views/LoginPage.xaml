@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentPage
+    x:Class="Countries.Views.LoginPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:viewModels="clr-namespace:Countries.Presentation.ViewModels;assembly=Countries.Presentation"
+    x:DataType="viewModels:LoginViewModel"
+    BackgroundColor="White">
+
+    <VerticalStackLayout Padding="24" Spacing="16" VerticalOptions="Center">
+
+        <Label
+            Text="ASAAS"
+            FontSize="36"
+            FontAttributes="Bold"
+            TextColor="#0033CC"
+            HorizontalOptions="Center"
+            Margin="0,0,0,32" />
+
+        <Entry Placeholder="Usuário" Text="{Binding Username}" />
+
+        <Entry Placeholder="Senha" Text="{Binding Password}" IsPassword="True" />
+
+        <Label
+            Text="{Binding ErrorMessage}"
+            TextColor="Red"
+            IsVisible="{Binding ErrorMessage, Converter={StaticResource StringNotEmptyConverter}}" />
+
+        <Button
+            Text="Entrar"
+            Command="{Binding LoginCommand}"
+            IsEnabled="{Binding IsBusy, Converter={StaticResource InvertedBoolConverter}}"
+            BackgroundColor="#0033CC"
+            TextColor="White"
+            CornerRadius="24"
+            HeightRequest="52" />
+
+        <ActivityIndicator IsRunning="{Binding IsBusy}" IsVisible="{Binding IsBusy}" />
+
+    </VerticalStackLayout>
+</ContentPage>
