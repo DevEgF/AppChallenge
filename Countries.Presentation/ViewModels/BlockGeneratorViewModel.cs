@@ -8,6 +8,7 @@ public sealed partial class BlockGeneratorViewModel(IUseCase<int, IReadOnlyList<
     : ObservableObject
 {
     private Task _pendingUpdate = Task.CompletedTask;
+    private int _updateGeneration;
 
     [ObservableProperty]
     private string countInput = string.Empty;
@@ -16,13 +17,16 @@ public sealed partial class BlockGeneratorViewModel(IUseCase<int, IReadOnlyList<
 
     partial void OnCountInputChanged(string value)
     {
-        _pendingUpdate = UpdateBlocksAsync(value);
+        _pendingUpdate = UpdateBlocksAsync(value, ++_updateGeneration);
     }
 
-    private async Task UpdateBlocksAsync(string value)
+    private async Task UpdateBlocksAsync(string value, int generation)
     {
         var count = int.TryParse(value, out var parsed) ? parsed : 0;
         var blocks = await generateBlockSequenceUseCase.ExecuteAsync(count);
+
+        if (generation != _updateGeneration)
+            return; // a newer input change has already superseded this one
 
         Blocks.Clear();
         foreach (var block in blocks)
@@ -30,5 +34,5 @@ public sealed partial class BlockGeneratorViewModel(IUseCase<int, IReadOnlyList<
     }
 
     /// Test hook: awaits the in-flight update triggered by the last CountInput change.
-    public Task WaitForPendingUpdateAsync() => _pendingUpdate;
+    internal Task WaitForPendingUpdateAsync() => _pendingUpdate;
 }

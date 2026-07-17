@@ -44,4 +44,41 @@ public class BlockGeneratorViewModelTests
 
         Assert.Empty(_sut.Blocks);
     }
+
+    [Fact]
+    public async Task SettingCountInput_RapidlyTwice_AppliesOnlyTheLatestResultEvenIfEarlierCallCompletesLast()
+    {
+        var slowThenFastUseCase = new DelayedThenImmediateUseCase();
+        var sut = new BlockGeneratorViewModel(slowThenFastUseCase);
+
+        sut.CountInput = "1"; // this call will be held up
+        var firstPending = sut.WaitForPendingUpdateAsync();
+        sut.CountInput = "3"; // this call completes immediately
+        await sut.WaitForPendingUpdateAsync();
+
+        slowThenFastUseCase.ReleaseFirstCall(); // now let the stale "1" call finish
+        await firstPending;
+
+        Assert.Equal([1, 2, 3], sut.Blocks);
+    }
+
+    private sealed class DelayedThenImmediateUseCase : Countries.Domain.UseCases.IUseCase<int, IReadOnlyList<int>>
+    {
+        private readonly TaskCompletionSource _firstCallGate = new();
+        private bool _isFirstCall = true;
+
+        public async Task<IReadOnlyList<int>> ExecuteAsync(int request, CancellationToken cancellationToken = default)
+        {
+            if (_isFirstCall)
+            {
+                _isFirstCall = false;
+                await _firstCallGate.Task; // blocks until ReleaseFirstCall() is called
+                return [1];
+            }
+
+            return Enumerable.Range(1, request).ToList();
+        }
+
+        public void ReleaseFirstCall() => _firstCallGate.SetResult();
+    }
 }
