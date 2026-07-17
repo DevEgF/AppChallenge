@@ -70,4 +70,25 @@ public class CountryListViewModelTests
             Arg.Any<CancellationToken>());
         await _navigationService.Received(1).GoBackAsync();
     }
+
+    [Fact]
+    public async Task FinalizeCommand_BeforeAnySuccessfulLoad_DoesNotSaveOrNavigate()
+    {
+        _sut.Region = Region.SouthAmerica;
+
+        await _sut.FinalizeCommand.ExecuteAsync(null);
+
+        await _saveSelectedCountriesUseCase.DidNotReceive().ExecuteAsync(Arg.Any<SaveSelectedCountriesRequest>(), Arg.Any<CancellationToken>());
+        await _navigationService.DidNotReceive().GoBackAsync();
+    }
+
+    [Fact]
+    public async Task LoadCommand_WhenDeserializationBug_PropagatesInsteadOfSwallowing()
+    {
+        _sut.Region = Region.SouthAmerica;
+        _getCountriesByRegionUseCase.ExecuteAsync(Region.SouthAmerica, Arg.Any<CancellationToken>())
+            .Returns<IReadOnlyList<Country>>(_ => throw new System.Text.Json.JsonException("schema mismatch"));
+
+        await Assert.ThrowsAsync<System.Text.Json.JsonException>(() => _sut.LoadCommand.ExecuteAsync(null));
+    }
 }

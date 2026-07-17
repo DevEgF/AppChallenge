@@ -15,6 +15,8 @@ public sealed partial class CountryListViewModel(
     IUseCase<SaveSelectedCountriesRequest, Unit> saveSelectedCountriesUseCase,
     INavigationService navigationService) : ObservableObject
 {
+    private bool _hasLoadedSuccessfully;
+
     [ObservableProperty]
     private bool isLoading;
 
@@ -36,10 +38,12 @@ public sealed partial class CountryListViewModel(
             Countries.Clear();
             foreach (var country in countries)
                 Countries.Add(new SelectableCountry(country, selectedCodes.Contains(country.Code)));
+
+            _hasLoadedSuccessfully = true;
         }
-        catch (Exception)
+        catch (Exception ex) when (ex is HttpRequestException or TaskCanceledException)
         {
-            // Swallow: on fetch failure, the list just stays empty; the user can retry by leaving and reopening.
+            // Swallow: on network failure, the list just stays empty; the user can retry by leaving and reopening.
         }
         finally
         {
@@ -50,6 +54,9 @@ public sealed partial class CountryListViewModel(
     [RelayCommand(AllowConcurrentExecutions = false)]
     private async Task FinalizeAsync()
     {
+        if (!_hasLoadedSuccessfully)
+            return;
+
         IReadOnlyList<Country> selected = Countries.Where(c => c.IsSelected).Select(c => c.Country).ToList();
         await saveSelectedCountriesUseCase.ExecuteAsync(new SaveSelectedCountriesRequest(Region, selected));
         await navigationService.GoBackAsync();
