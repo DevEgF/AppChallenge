@@ -13,7 +13,6 @@ public partial class AppShell : Shell
         InitializeComponent();
         _getCurrentUserUseCase = getCurrentUserUseCase;
 
-        Routing.RegisterRoute("home", typeof(HomePage));
         Routing.RegisterRoute("blockgenerator", typeof(BlockGeneratorPage));
         Routing.RegisterRoute("countrysearch", typeof(CountrySearchPage));
         Routing.RegisterRoute("countrylist", typeof(CountryListPage));
