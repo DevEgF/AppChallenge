@@ -7,6 +7,8 @@ namespace Countries.Presentation.ViewModels;
 public sealed partial class BlockGeneratorViewModel(IUseCase<int, IReadOnlyList<int>> generateBlockSequenceUseCase)
     : ObservableObject
 {
+    private static readonly TimeSpan DebounceDelay = TimeSpan.FromMilliseconds(300);
+
     private Task _pendingUpdate = Task.CompletedTask;
     private int _updateGeneration;
 
@@ -22,6 +24,11 @@ public sealed partial class BlockGeneratorViewModel(IUseCase<int, IReadOnlyList<
 
     private async Task UpdateBlocksAsync(string value, int generation)
     {
+        await Task.Delay(DebounceDelay);
+
+        if (generation != _updateGeneration)
+            return; // a newer keystroke arrived during the debounce window; skip this stale call entirely
+
         var count = int.TryParse(value, out var parsed) ? parsed : 0;
         var blocks = await generateBlockSequenceUseCase.ExecuteAsync(count);
 
