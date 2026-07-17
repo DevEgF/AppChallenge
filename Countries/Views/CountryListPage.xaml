@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentPage
+    x:Class="Countries.Views.CountryListPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:viewModels="clr-namespace:Countries.Presentation.ViewModels;assembly=Countries.Presentation"
+    xmlns:models="clr-namespace:Countries.Presentation.Models;assembly=Countries.Presentation"
+    x:DataType="viewModels:CountryListViewModel"
+    Title="Lista de países"
+    BackgroundColor="White">
+
+    <Grid RowDefinitions="*,Auto">
+
+        <Grid Grid.Row="0" IsVisible="{Binding IsLoading}">
+            <VerticalStackLayout VerticalOptions="Center" Spacing="12">
+                <Label Text="Carregando países..." HorizontalOptions="Center" FontAttributes="Bold" />
+                <ActivityIndicator IsRunning="{Binding IsLoading}" />
+            </VerticalStackLayout>
+        </Grid>
+
+        <CollectionView Grid.Row="0" IsVisible="{Binding IsLoading, Converter={StaticResource InvertedBoolConverter}}" ItemsSource="{Binding Countries}">
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="models:SelectableCountry">
+                    <Grid ColumnDefinitions="Auto,Auto,*" Padding="12" ColumnSpacing="12">
+                        <CheckBox Grid.Column="0" IsChecked="{Binding IsSelected}" />
+                        <Image Grid.Column="1" Source="{Binding FlagUrl}" WidthRequest="40" HeightRequest="28" Aspect="AspectFill" />
+                        <Label Grid.Column="2" Text="{Binding Name}" VerticalOptions="Center" />
+                    </Grid>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <Button
+            Grid.Row="1"
+            Text="Finalizar"
+            Command="{Binding FinalizeCommand}"
+            BackgroundColor="#0033CC"
+            TextColor="White"
+            CornerRadius="24"
+            HeightRequest="52"
+            Margin="16" />
+
+    </Grid>
+</ContentPage>
