@@ -62,7 +62,7 @@ public static class MauiProgram
     {
         services.AddTransient<IUseCase<LoginRequest, AppUser>, LoginUseCase>();
         services.AddTransient<IUseCase<AppUser?>, GetCurrentUserUseCase>();
-        services.AddTransient<IUseCase<Region, IReadOnlyList<Domain.Entities.Country>>, GetCountriesByRegionUseCase>();
+        services.AddTransient<IUseCase<Domain.Entities.Region, IReadOnlyList<Domain.Entities.Country>>, GetCountriesByRegionUseCase>();
         services.AddTransient<IUseCase<SaveSelectedCountriesRequest, Unit>, SaveSelectedCountriesUseCase>();
         services.AddTransient<IUseCase<int, IReadOnlyList<int>>, GenerateBlockSequenceUseCase>();
 
